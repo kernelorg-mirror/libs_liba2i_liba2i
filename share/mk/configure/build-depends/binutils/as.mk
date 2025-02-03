@@ -11,9 +11,9 @@ include $(MAKEFILEDIR)/configure/build-depends/cpp/cpp.mk
 
 
 DEFAULT_ASFLAGS :=
-ASFLAGS         :=
-ASFLAGS_        := $(DEFAULT_ASFLAGS) $(ASFLAGS)
-AS              := $(CC) $(CPPFLAGS_) $(CFLAGS_)
+ASFLAGS         ?=
+ASFLAGS_        ?= $(DEFAULT_ASFLAGS) $(ASFLAGS)
+AS              ?= $(CC) $(CPPFLAGS_) $(CFLAGS_)
 
 
 endif  # include guard

@@ -12,7 +12,7 @@ include $(MAKEFILEDIR)/configure/build-depends/sed/sed.mk
 include $(MAKEFILEDIR)/configure/verbose.mk
 
 
-CC := gcc
+CC ?= gcc
 
 
 CC_VENDOR := \
@@ -74,8 +74,8 @@ ifeq ($(CC_HAS_FFAT_LTO_OBJECTS),yes)
 DEFAULT_CFLAGS += -ffat-lto-objects
 endif
 
-CFLAGS         :=
-CFLAGS_        := $(DEFAULT_CFLAGS) $(CFLAGS)
+CFLAGS         ?=
+CFLAGS_        ?= $(DEFAULT_CFLAGS) $(CFLAGS)
 
 
 endif  # include guard

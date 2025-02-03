@@ -10,13 +10,13 @@ include $(MAKEFILEDIR)/configure/build-depends/gcc/cc.mk
 
 
 DEFAULT_RANLIBFLAGS :=
-RANLIBFLAGS         :=
-RANLIBFLAGS_        := $(DEFAULT_RANLIBFLAGS) $(RANLIBFLAGS)
+RANLIBFLAGS         ?=
+RANLIBFLAGS_        ?= $(DEFAULT_RANLIBFLAGS) $(RANLIBFLAGS)
 
 ifeq ($(CC_VENDOR),gcc)
-RANLIB              := gcc-ranlib
+RANLIB              ?= gcc-ranlib
 else
-RANLIB              := ranlib
+RANLIB              ?= ranlib
 endif
 
 

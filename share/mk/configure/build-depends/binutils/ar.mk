@@ -10,13 +10,13 @@ include $(MAKEFILEDIR)/configure/build-depends/gcc/cc.mk
 
 
 DEFAULT_ARFLAGS := qcDP
-ARFLAGS         :=
-ARFLAGS_        := $(DEFAULT_ARFLAGS) $(ARFLAGS)
+ARFLAGS         ?=
+ARFLAGS_        ?= $(DEFAULT_ARFLAGS) $(ARFLAGS)
 
 ifeq ($(CC_VENDOR),gcc)
-AR              := gcc-ar
+AR              ?= gcc-ar
 else
-AR              := ar
+AR              ?= ar
 endif
 
 

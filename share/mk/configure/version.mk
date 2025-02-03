@@ -20,19 +20,19 @@ include $(MAKEFILEDIR)/configure/verbose.mk
 
 
 projname      := liba2i
-VERSION       := $(shell $(GIT) describe --dirty | $(SED) 's/$(projname)-//')
-EXTRAVERSION  :=
+VERSION       ?= $(shell $(GIT) describe --dirty | $(SED) 's/$(projname)-//')
+EXTRAVERSION  ?=
 
 
-DISTVERSION   := $(VERSION)$(EXTRAVERSION)
-DISTNAME      := $(projname)-$(DISTVERSION)
+DISTVERSION   ?= $(VERSION)$(EXTRAVERSION)
+DISTNAME      ?= $(projname)-$(DISTVERSION)
 
 
 MAJOR_VERSION := $(shell $(ECHO) $(DISTVERSION) | $(CUT) -f1 -d. )
-libname       := $(projname)
-SONAME        := $(libname).so.$(MAJOR_VERSION)
-REALNAME      := $(libname).so.$(DISTVERSION)
-LINKERNAME    := $(libname).so
+libname       ?= $(projname)
+SONAME        ?= $(libname).so.$(MAJOR_VERSION)
+REALNAME      ?= $(libname).so.$(DISTVERSION)
+LINKERNAME    ?= $(libname).so
 
 
 DISTFILESCMD := \
@@ -54,7 +54,7 @@ DISTDATECMD := \
 	fi;
 
 
-DISTDATE := $(shell $(DISTDATECMD))
+DISTDATE ?= $(shell $(DISTDATECMD))
 
 
 MANPAGEDATECMD = $(GIT) log --format=%cs -1 -- $< $(HIDE_ERR)
