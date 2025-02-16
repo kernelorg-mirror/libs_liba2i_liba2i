@@ -7,9 +7,15 @@ MAKEFILE_CONFIGURE_BUILD_DEPENDS_GROFF_BASE_GROPS_INCLUDED := 1
 
 
 DEFAULT_GROPSFLAGS :=
-GROPSFLAGS         ?=
-GROPSFLAGS_        ?= $(DEFAULT_GROPSFLAGS) $(GROPSFLAGS)
-GROPS              ?= grops
+ifndef GROPSFLAGS
+GROPSFLAGS         :=
+endif
+ifndef GROPSFLAGS_
+GROPSFLAGS_        := $(DEFAULT_GROPSFLAGS) $(GROPSFLAGS)
+endif
+ifndef GROPS
+GROPS              := grops
+endif
 
 
 endif  # include guard

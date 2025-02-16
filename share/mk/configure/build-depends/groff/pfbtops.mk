@@ -7,9 +7,15 @@ MAKEFILE_CONFIGURE_BUILD_DEPENDS_GROFF_PFBTOPS_INCLUDED := 1
 
 
 DEFAULT_PFBTOPSFLAGS :=
-PFBTOPSFLAGS         ?=
-PFBTOPSFLAGS_        ?= $(DEFAULT_PFBTOPSFLAGS) $(PFBTOPSFLAGS)
-PFBTOPS              ?= pfbtops
+ifndef PFBTOPSFLAGS
+PFBTOPSFLAGS         :=
+endif
+ifndef PFBTOPSFLAGS_
+PFBTOPSFLAGS_        := $(DEFAULT_PFBTOPSFLAGS) $(PFBTOPSFLAGS)
+endif
+ifndef PFBTOPS
+PFBTOPS              := pfbtops
+endif
 
 
 endif  # include guard

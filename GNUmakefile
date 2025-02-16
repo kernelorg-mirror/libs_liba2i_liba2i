@@ -19,7 +19,9 @@ MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --silent
 
 
-srcdir      ?= .
+ifndef srcdir
+srcdir      := .
+endif
 MAKEFILEDIR := $(CURDIR)/share/mk
 
 

@@ -7,9 +7,15 @@ MAKEFILE_CONFIGURE_BUILD_DEPENDS_GROFF_BASE_PRECONV_INCLUDED := 1
 
 
 DEFAULT_PRECONVFLAGS :=
-PRECONVFLAGS         ?=
-PRECONVFLAGS_        ?= $(DEFAULT_PRECONVFLAGS) $(PRECONVFLAGS)
-PRECONV              ?= preconv
+ifndef PRECONVFLAGS
+PRECONVFLAGS         :=
+endif
+ifndef PRECONVFLAGS_
+PRECONVFLAGS_        := $(DEFAULT_PRECONVFLAGS) $(PRECONVFLAGS)
+endif
+ifndef PRECONV
+PRECONV              := preconv
+endif
 
 
 endif  # include guard

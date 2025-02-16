@@ -15,7 +15,9 @@ include $(MAKEFILEDIR)/configure/verbose.mk
 include $(MAKEFILEDIR)/configure/version.mk
 
 
-LD ?= $(CC) $(CFLAGS_) $(CPPFLAGS_)
+ifndef LD
+LD := $(CC) $(CFLAGS_) $(CPPFLAGS_)
+endif
 
 
 LD_HAS_FUSE_LINKER_PLUGIN := \
@@ -41,15 +43,23 @@ ifeq ($(LD_HAS_FUSE_LINKER_PLUGIN),yes)
 DEFAULT_LDFLAGS += -fuse-linker-plugin
 endif
 
-LDFLAGS         ?=
-LDFLAGS_        ?= $(DEFAULT_LDFLAGS) $(LDFLAGS)
+ifndef LDFLAGS
+LDFLAGS         :=
+endif
+ifndef LDFLAGS_
+LDFLAGS_        := $(DEFAULT_LDFLAGS) $(LDFLAGS)
+endif
 
 
 DEFAULT_LDLIBS := \
 	$(filter-out -la2i, $(shell $(PKGCONF_CMD) --libs-only-l $(pc_reqs) $(HIDE_ERR))) \
 	$(shell $(SED) -n '/^Libs.private: /s///p' $(LIB_pc))
-LDLIBS         ?=
-LDLIBS_        ?= $(DEFAULT_LDLIBS) $(LDLIBS)
+ifndef LDLIBS
+LDLIBS         :=
+endif
+ifndef LDLIBS_
+LDLIBS_        := $(DEFAULT_LDLIBS) $(LDLIBS)
+endif
 
 
 endif  # include guard

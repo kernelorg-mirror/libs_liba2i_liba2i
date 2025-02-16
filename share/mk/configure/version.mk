@@ -20,19 +20,35 @@ include $(MAKEFILEDIR)/configure/verbose.mk
 
 
 projname      := liba2i
-VERSION       ?= $(shell $(GIT) describe --dirty | $(SED) 's/$(projname)-//')
-EXTRAVERSION  ?=
+ifndef VERSION
+VERSION       := $(shell $(GIT) describe --dirty | $(SED) 's/$(projname)-//')
+endif
+ifndef EXTRAVERSION
+EXTRAVERSION  :=
+endif
 
 
-DISTVERSION   ?= $(VERSION)$(EXTRAVERSION)
-DISTNAME      ?= $(projname)-$(DISTVERSION)
+ifndef DISTVERSION
+DISTVERSION   := $(VERSION)$(EXTRAVERSION)
+endif
+ifndef DISTNAME
+DISTNAME      := $(projname)-$(DISTVERSION)
+endif
 
 
 MAJOR_VERSION := $(shell $(ECHO) $(DISTVERSION) | $(CUT) -f1 -d. )
-libname       ?= $(projname)
-SONAME        ?= $(libname).so.$(MAJOR_VERSION)
-REALNAME      ?= $(libname).so.$(DISTVERSION)
-LINKERNAME    ?= $(libname).so
+ifndef libname
+libname       := $(projname)
+endif
+ifndef SONAME
+SONAME        := $(libname).so.$(MAJOR_VERSION)
+endif
+ifndef REALNAME
+REALNAME      := $(libname).so.$(DISTVERSION)
+endif
+ifndef LINKERNAME
+LINKERNAME    := $(libname).so
+endif
 
 
 DISTFILESCMD := \
@@ -54,7 +70,9 @@ DISTDATECMD := \
 	fi;
 
 
-DISTDATE ?= $(shell $(DISTDATECMD))
+ifndef DISTDATE
+DISTDATE := $(shell $(DISTDATECMD))
+endif
 
 
 MANPAGEDATECMD = $(GIT) log --format=%cs -1 -- $< $(HIDE_ERR)

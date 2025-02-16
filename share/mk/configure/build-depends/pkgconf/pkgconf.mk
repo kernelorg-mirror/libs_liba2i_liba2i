@@ -11,14 +11,22 @@ include $(MAKEFILEDIR)/configure/version.mk
 
 
 # Compat
-PKG_CONFIG ?= pkgconf
+ifndef PKG_CONFIG
+PKG_CONFIG := pkgconf
+endif
 
 
 PKGCONF_ENV          := PKG_CONFIG_PATH=$(PCDIR)
 DEFAULT_PKGCONFFLAGS :=
-PKGCONFFLAGS         ?=
-PKGCONFFLAGS_        ?= $(DEFAULT_PKGCONFFLAGS) $(PKGCONFFLAGS)
-PKGCONF              ?= $(PKG_CONFIG)
+ifndef PKGCONFFLAGS
+PKGCONFFLAGS         :=
+endif
+ifndef PKGCONFFLAGS_
+PKGCONFFLAGS_        := $(DEFAULT_PKGCONFFLAGS) $(PKGCONFFLAGS)
+endif
+ifndef PKGCONF
+PKGCONF              := $(PKG_CONFIG)
+endif
 PKGCONF_CMD          := $(PKGCONF_ENV) $(PKGCONF) $(PKGCONFFLAGS_)
 
 

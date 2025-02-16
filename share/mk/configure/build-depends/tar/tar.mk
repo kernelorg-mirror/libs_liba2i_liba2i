@@ -14,9 +14,15 @@ DEFAULT_TARFLAGS := \
 	--owner=root:0 \
 	--group=root:0 \
 	--mtime='$(DISTDATE)'
-TARFLAGS         ?=
-TARFLAGS_        ?= $(DEFAULT_TARFLAGS) $(TARFLAGS)
-TAR              ?= tar
+ifndef TARFLAGS
+TARFLAGS         :=
+endif
+ifndef TARFLAGS_
+TARFLAGS_        := $(DEFAULT_TARFLAGS) $(TARFLAGS)
+endif
+ifndef TAR
+TAR              := tar
+endif
 
 
 endif  # include guard

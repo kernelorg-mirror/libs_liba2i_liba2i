@@ -12,8 +12,12 @@ include $(MAKEFILEDIR)/configure/build-depends/gcc/cc.mk
 DEFAULT_CLANGFLAGS := \
 	$(COMMON_CFLAGS) \
 	$(CLANG_CFLAGS)
-CLANGFLAGS         ?=
-CLANGFLAGS_        ?= $(DEFAULT_CLANGFLAGS) $(CLANGFLAGS)
+ifndef CLANGFLAGS
+CLANGFLAGS         :=
+endif
+ifndef CLANGFLAGS_
+CLANGFLAGS_        := $(DEFAULT_CLANGFLAGS) $(CLANGFLAGS)
+endif
 
 
 endif  # include guard

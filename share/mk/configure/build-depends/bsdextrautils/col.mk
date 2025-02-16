@@ -10,9 +10,15 @@ DEFAULT_COLFLAGS := \
 	-b \
 	-p \
 	-x
-COLFLAGS         ?=
-COLFLAGS_        ?= $(DEFAULT_COLFLAGS) $(COLFLAGS)
-COL              ?= col
+ifndef COLFLAGS
+COLFLAGS         :=
+endif
+ifndef COLFLAGS_
+COLFLAGS_        := $(DEFAULT_COLFLAGS) $(COLFLAGS)
+endif
+ifndef COL
+COL              := col
+endif
 
 
 endif  # include guard

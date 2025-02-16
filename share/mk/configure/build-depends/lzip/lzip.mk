@@ -7,9 +7,15 @@ MAKEFILE_CONFIGURE_BUILD_DEPENDS_LZIP_LZIP_INCLUDED := 1
 
 
 DEFAULT_LZIPFLAGS :=
-LZIPFLAGS         ?=
-LZIPFLAGS_        ?= $(DEFAULT_LZIPFLAGS) $(LZIPFLAGS)
-LZIP              ?= lzip
+ifndef LZIPFLAGS
+LZIPFLAGS         :=
+endif
+ifndef LZIPFLAGS_
+LZIPFLAGS_        := $(DEFAULT_LZIPFLAGS) $(LZIPFLAGS)
+endif
+ifndef LZIP
+LZIP              := lzip
+endif
 
 
 endif  # include guard

@@ -19,9 +19,15 @@ DEFAULT_CPPCHECKFLAGS := \
 	-D__GNUC__ \
 	-D__STDC_VERSION__=202000L \
 	--suppressions-list=$(CPPCHECK_SUPPRESS)
-CPPCHECKFLAGS         ?=
-CPPCHECKFLAGS_        ?= $(DEFAULT_CPPCHECKFLAGS) $(CPPCHECKFLAGS)
-CPPCHECK              ?= cppcheck
+ifndef CPPCHECKFLAGS
+CPPCHECKFLAGS         :=
+endif
+ifndef CPPCHECKFLAGS_
+CPPCHECKFLAGS_        := $(DEFAULT_CPPCHECKFLAGS) $(CPPCHECKFLAGS)
+endif
+ifndef CPPCHECK
+CPPCHECK              := cppcheck
+endif
 
 
 endif  # include guard

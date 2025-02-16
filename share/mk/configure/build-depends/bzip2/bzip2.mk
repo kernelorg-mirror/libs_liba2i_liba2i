@@ -7,9 +7,15 @@ MAKEFILE_CONFIGURE_BUILD_DEPENDS_BZIP2_BZIP2_INCLUDED := 1
 
 
 DEFAULT_BZIP2FLAGS :=
-BZIP2FLAGS         ?=
-BZIP2FLAGS_        ?= $(DEFAULT_BZIP2FLAGS) $(BZIP2FLAGS)
-BZIP2              ?= bzip2
+ifndef BZIP2FLAGS
+BZIP2FLAGS         :=
+endif
+ifndef BZIP2FLAGS_
+BZIP2FLAGS_        := $(DEFAULT_BZIP2FLAGS) $(BZIP2FLAGS)
+endif
+ifndef BZIP2
+BZIP2              := bzip2
+endif
 
 
 endif  # include guard

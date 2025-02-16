@@ -7,9 +7,15 @@ MAKEFILE_CONFIGURE_BUILD_DEPENDS_GROFF_BASE_GROTTY_INCLUDED := 1
 
 
 DEFAULT_GROTTYFLAGS := -c
-GROTTYFLAGS         ?=
-GROTTYFLAGS_        ?= $(DEFAULT_GROTTYFLAGS) $(GROTTYFLAGS)
-GROTTY              ?= grotty
+ifndef GROTTYFLAGS
+GROTTYFLAGS         :=
+endif
+ifndef GROTTYFLAGS_
+GROTTYFLAGS_        := $(DEFAULT_GROTTYFLAGS) $(GROTTYFLAGS)
+endif
+ifndef GROTTY
+GROTTY              := grotty
+endif
 
 
 endif  # include guard

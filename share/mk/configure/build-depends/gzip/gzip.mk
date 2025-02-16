@@ -7,9 +7,15 @@ MAKEFILE_CONFIGURE_BUILD_DEPENDS_GZIP_GZIP_INCLUDED := 1
 
 
 DEFAULT_GZIPFLAGS := -n
-GZIPFLAGS         ?=
-GZIPFLAGS_        ?= $(DEFAULT_GZIPFLAGS) $(GZIPFLAGS)
-GZIP              ?= gzip
+ifndef GZIPFLAGS
+GZIPFLAGS         :=
+endif
+ifndef GZIPFLAGS_
+GZIPFLAGS_        := $(DEFAULT_GZIPFLAGS) $(GZIPFLAGS)
+endif
+ifndef GZIP
+GZIP              := gzip
+endif
 
 
 endif  # include guard

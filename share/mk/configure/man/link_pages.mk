@@ -6,7 +6,9 @@ ifndef MAKEFILE_CONFIGURE_MAN_LINK_PAGES_INCLUDED
 MAKEFILE_CONFIGURE_MAN_LINK_PAGES_INCLUDED := 1
 
 
-LINK_PAGES ?= .so
+ifndef LINK_PAGES
+LINK_PAGES := .so
+endif
 ifeq ($(LINK_PAGES),.so)
 else ifeq ($(LINK_PAGES),symlink)
 else
