@@ -14,14 +14,12 @@ include $(MAKEFILEDIR)/configure/build-depends/coreutils/touch.mk
 include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 
 
-_XFAIL_LINT_man_blank := \
-	$(_MANDIR)/man7/bpf-helpers.7.lint-man.blank.touch
+ext := .lint-man.blank.touch
+
+tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
 
 
-_LINT_man_blank := $(patsubst %, %.lint-man.blank.touch, $(_NONSO_MAN) $(_NONSO_MDOC))
-ifeq ($(SKIP_XFAIL),yes)
-_LINT_man_blank := $(filter-out $(_XFAIL_LINT_man_blank), $(_LINT_man_blank))
-endif
+_LINT_man_blank := $(tgts)
 
 
 $(_LINT_man_blank): %.lint-man.blank.touch: % $(MK) | $$(@D)/
@@ -37,6 +35,10 @@ $(_LINT_man_blank): %.lint-man.blank.touch: % $(MK) | $$(@D)/
 
 .PHONY: lint-man-blank
 lint-man-blank: $(_LINT_man_blank);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

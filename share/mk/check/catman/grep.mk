@@ -12,7 +12,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/man/man.mk
 
 
-_CHECK_catman := $(patsubst %.cat.grep, %.check-catman.touch, $(_CHECK_catman_grep))
+ext := .check-catman.touch
+
+tgts := $(patsubst %.cat.grep, %$(ext), $(_CHECK_catman_grep))
+
+
+_CHECK_catman := $(tgts)
 
 
 $(_CHECK_catman): %.check-catman.touch: %.cat.grep $(MK) | $$(@D)/
@@ -23,6 +28,10 @@ $(_CHECK_catman): %.check-catman.touch: %.cat.grep $(MK) | $$(@D)/
 
 .PHONY: check-catman-grep
 check-catman-grep: $(_CHECK_catman);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

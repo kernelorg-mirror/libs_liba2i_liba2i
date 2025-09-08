@@ -14,10 +14,15 @@ include $(MAKEFILEDIR)/configure/build-depends/groff-base/nroff.mk
 include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
+ext := .cat.set
+
+tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
+
+
 troff_catman_ignore_grep := $(MAKEFILEDIR)/build/catman/troff.ignore.grep
 
 
-_CATMAN_set := $(patsubst %, %.cat.set, $(_NONSO_MAN) $(_NONSO_MDOC))
+_CATMAN_set := $(tgts)
 
 
 $(_CATMAN_set): %.cat.set: %.cat.troff $(troff_catman_ignore_grep) $(MK) | $$(@D)/
@@ -31,6 +36,10 @@ $(_CATMAN_set): %.cat.set: %.cat.troff $(troff_catman_ignore_grep) $(MK) | $$(@D
 
 .PHONY: build-catman-troff
 build-catman-troff: $(_CATMAN_set);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

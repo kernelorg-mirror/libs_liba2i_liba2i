@@ -12,7 +12,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
-_HTMLMAN_set  := $(patsubst %, %.html.set, $(_NONSO_MAN) $(_NONSO_MDOC))
+ext := .html.set
+
+tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
+
+
+_HTMLMAN_set  := $(tgts)
 
 
 $(_HTMLMAN_set): %.html.set: %.eqn $(MK) | $$(@D)/
@@ -23,6 +28,10 @@ $(_HTMLMAN_set): %.html.set: %.eqn $(MK) | $$(@D)/
 
 .PHONY: build-html-troff
 build-html-troff: $(_HTMLMAN_set);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

@@ -21,17 +21,20 @@ include $(MAKEFILEDIR)/configure/directory_variables/src.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_LINT_c_TU_h_iwyu := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%.lint-c.iwyu.touch, $(TU_h))
-_LINT_c_TU_c_iwyu := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%.lint-c.iwyu.touch, $(TU_c))
+ext := .lint-c.iwyu.touch
+
+
+_LINT_c_TU_h_iwyu := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
+_LINT_c_TU_c_iwyu := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
 _LINT_c_TU_iwyu   := $(_LINT_c_TU_h_iwyu) $(_LINT_c_TU_c_iwyu)
-_LINT_c_EX_iwyu   := $(patsubst %, %.lint-c.iwyu.touch, $(_EX_TU_src))
+_LINT_c_EX_iwyu   := $(patsubst %, %$(ext), $(_EX_TU_src))
 _LINT_c_iwyu      := $(_LINT_c_TU_iwyu) $(_LINT_c_EX_iwyu)
 
 
-$(_LINT_c_TU_h_iwyu): $(builddir)/%.lint-c.iwyu.touch: $(INCLUDEDIR)/%
-$(_LINT_c_TU_c_iwyu): $(builddir)/%.lint-c.iwyu.touch: $(SRCLIBDIR)/%
-$(_LINT_c_TU_iwyu): %.lint-c.iwyu.touch: | %.d
-$(_LINT_c_EX_iwyu): %.lint-c.iwyu.touch: %
+$(_LINT_c_TU_h_iwyu): $(builddir)/%$(ext): $(INCLUDEDIR)/%
+$(_LINT_c_TU_c_iwyu): $(builddir)/%$(ext): $(SRCLIBDIR)/%
+$(_LINT_c_TU_iwyu): %$(ext): | %.d
+$(_LINT_c_EX_iwyu): %$(ext): %
 $(_LINT_c_iwyu): $(MK) | $$(@D)/
 
 
@@ -50,6 +53,9 @@ $(_LINT_c_iwyu):
 
 .PHONY: lint-c-iwyu
 lint-c-iwyu: $(_LINT_c_iwyu);
+
+
+undefine ext
 
 
 endif  # include guard

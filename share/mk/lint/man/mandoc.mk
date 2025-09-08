@@ -14,7 +14,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/mandoc/mandoc.mk
 
 
-_LINT_man_mandoc := $(patsubst %, %.lint-man.mandoc.touch, $(_NONSO_MAN) $(_NONSO_MDOC))
+ext := .lint-man.mandoc.touch
+
+tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
+
+
+_LINT_man_mandoc := $(tgts)
 
 
 mandoc_man_ignore_grep := $(MAKEFILEDIR)/lint/man/mandoc.ignore.grep
@@ -32,6 +37,10 @@ $(_LINT_man_mandoc): %.lint-man.mandoc.touch: % $(mandoc_man_ignore_grep) $(MK) 
 
 .PHONY: lint-man-mandoc
 lint-man-mandoc: $(_LINT_man_mandoc);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

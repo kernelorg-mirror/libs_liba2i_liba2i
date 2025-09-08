@@ -10,7 +10,10 @@ include $(MAKEFILEDIR)/build/examples/cc.mk
 include $(MAKEFILEDIR)/configure/build-depends/binutils/ld.mk
 
 
-_EX_TU_bin := $(patsubst %.o, %, $(_EX_TU_o))
+tgts := $(patsubst %.o, %, $(_EX_TU_o))
+
+
+_EX_TU_bin := $(tgts)
 
 
 $(_EX_TU_bin): %: %.o $(MK)
@@ -20,6 +23,9 @@ $(_EX_TU_bin): %: %.o $(MK)
 
 .PHONY: build-ex-ld
 build-ex-ld: $(_EX_TU_bin);
+
+
+undefine tgts
 
 
 endif  # include guard

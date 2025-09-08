@@ -15,22 +15,25 @@ include $(MAKEFILEDIR)/configure/directory_variables/src.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_LINT_c_TU_h_cppcheck := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%.lint-c.cppcheck.touch, $(TU_h))
-_LINT_c_TU_c_cppcheck := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%.lint-c.cppcheck.touch, $(TU_c))
+ext := .lint-c.cppcheck.touch
+
+
+_LINT_c_TU_h_cppcheck := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
+_LINT_c_TU_c_cppcheck := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
 _LINT_c_TU_cppcheck   := $(_LINT_c_TU_h_cppcheck) $(_LINT_c_TU_c_cppcheck)
-_LINT_c_LIB_cppcheck  := $(builddir)/$(libname).lint-c.cppcheck.touch
-_LINT_c_EX_cppcheck   := $(patsubst %, %.lint-c.cppcheck.touch, $(_EX_TU_src))
+_LINT_c_LIB_cppcheck  := $(builddir)/$(libname)$(ext)
+_LINT_c_EX_cppcheck   := $(patsubst %, %$(ext), $(_EX_TU_src))
 _LINT_c_cppcheck      := \
 	$(_LINT_c_TU_cppcheck) \
 	$(_LINT_c_LIB_cppcheck) \
 	$(_LINT_c_EX_cppcheck)
 
 
-$(_LINT_c_TU_h_cppcheck): $(builddir)/%.lint-c.cppcheck.touch: $(INCLUDEDIR)/%
-$(_LINT_c_TU_c_cppcheck): $(builddir)/%.lint-c.cppcheck.touch: $(SRCLIBDIR)/%
-$(_LINT_c_TU_cppcheck): %.lint-c.cppcheck.touch: | %.d
+$(_LINT_c_TU_h_cppcheck): $(builddir)/%$(ext): $(INCLUDEDIR)/%
+$(_LINT_c_TU_c_cppcheck): $(builddir)/%$(ext): $(SRCLIBDIR)/%
+$(_LINT_c_TU_cppcheck): %$(ext): | %.d
 $(_LINT_c_LIB_cppcheck): $(TU_c) $(TU_h)
-$(_LINT_c_EX_cppcheck): %.lint-c.cppcheck.touch: %
+$(_LINT_c_EX_cppcheck): %$(ext): %
 $(_LINT_c_cppcheck): $(CPPCHECK_SUPPRESS) $(MK) | $$(@D)/
 
 
@@ -52,6 +55,9 @@ $(_LINT_c_EX_cppcheck):
 
 .PHONY: lint-c-cppcheck
 lint-c-cppcheck: $(_LINT_c_cppcheck);
+
+
+undefine ext
 
 
 endif  # include guard

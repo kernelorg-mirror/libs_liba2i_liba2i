@@ -12,7 +12,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
-_PDFMAN_set  := $(patsubst %, %.pdf.set, $(_NONSO_MAN) $(_NONSO_MDOC))
+ext := .pdf.set
+
+tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
+
+
+_PDFMAN_set  := $(tgts)
 
 
 $(_PDFMAN_set): %.pdf.set: %.pdf.troff $(MK) | $$(@D)/
@@ -23,6 +28,10 @@ $(_PDFMAN_set): %.pdf.set: %.pdf.troff $(MK) | $$(@D)/
 
 .PHONY: build-pdf-pages-troff
 build-pdf-pages-troff: $(_PDFMAN_set);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

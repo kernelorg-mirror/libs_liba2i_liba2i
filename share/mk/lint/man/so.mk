@@ -13,7 +13,12 @@ include $(MAKEFILEDIR)/configure/build-depends/findutils/xargs.mk
 include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 
 
-_LINT_man_so := $(patsubst %, %.lint-man.so.touch, $(_SO_MAN))
+ext := .lint-man.so.touch
+
+tgts := $(patsubst %, %$(ext), $(_SO_MAN))
+
+
+_LINT_man_so := $(tgts)
 
 
 $(_LINT_man_so): %.lint-man.so.touch: % $(MK) | $$(@D)/
@@ -26,6 +31,10 @@ $(_LINT_man_so): %.lint-man.so.touch: % $(MK) | $$(@D)/
 
 .PHONY: lint-man-so
 lint-man-so: $(_LINT_man_so);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

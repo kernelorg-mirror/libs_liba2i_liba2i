@@ -11,7 +11,12 @@ include $(MAKEFILEDIR)/configure/build-depends/gcc/cc.mk
 include $(MAKEFILEDIR)/configure/build-depends/cpp/cpp.mk
 
 
-_EX_TU_o := $(patsubst %.c, %.o, $(_EX_TU_c))
+ext := .o
+
+tgts := $(patsubst %.c, %$(ext), $(_EX_TU_c))
+
+
+_EX_TU_o := $(tgts)
 
 
 $(_EX_TU_o): %.o: %.c $(MK)
@@ -21,6 +26,10 @@ $(_EX_TU_o): %.o: %.c $(MK)
 
 .PHONY: build-ex-cc
 build-ex-cc:  $(_EX_TU_o);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard

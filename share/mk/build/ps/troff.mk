@@ -13,7 +13,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
-_PSMAN_set  := $(patsubst %, %.ps.set, $(_NONSO_MAN) $(_NONSO_MDOC))
+ext := .ps.set
+
+tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
+
+
+_PSMAN_set  := $(tgts)
 
 
 $(_PSMAN_set): %.ps.set: %.ps.troff $(MK) | $$(@D)/
@@ -24,6 +29,10 @@ $(_PSMAN_set): %.ps.set: %.ps.troff $(MK) | $$(@D)/
 
 .PHONY: build-ps-troff
 build-ps-troff: $(_PSMAN_set);
+
+
+undefine ext
+undefine tgts
 
 
 endif  # include guard
