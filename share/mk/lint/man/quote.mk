@@ -14,19 +14,17 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 
 
 ext := .lint-man.quote.touch
+regexf := $(MAKEFILEDIR)/lint/man/quote.Pgrep
 
 tgts := $(patsubst %, %$(ext), $(_NONSO))
 
 
-quote_Pgrep := $(MAKEFILEDIR)/lint/man/quote.Pgrep
-
-
-$(tgts): %$(ext): % $(quote_Pgrep) $(MK) | $$(@D)/
+$(tgts): %$(ext): % $(regexf) $(MK) | $$(@D)/
 	$(info	$(INFO_)GREP		$@)
 	$(CAT) <$< \
-	| if $(GREP) -Pf $(quote_Pgrep) >/dev/null; then \
+	| if $(GREP) -Pf $(filter %.Pgrep, $^) >/dev/null; then \
 		>&2 $(ECHO) "lint-man-quote: $<: Unmatched quote:"; \
-		>&2 $(GREP) -PTnf '$(quote_Pgrep)' <$<; \
+		>&2 $(GREP) -PTnf '$(filter %.Pgrep, $^)' <$<; \
 		exit 1; \
 	fi;
 	$(TOUCH) $@
@@ -37,6 +35,7 @@ lint-man-quote: $(tgts);
 
 
 undefine ext
+undefine regexf
 undefine tgts
 
 

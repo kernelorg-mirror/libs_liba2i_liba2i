@@ -14,20 +14,18 @@ include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
 ext := .cat.set
+regexf := $(MAKEFILEDIR)/build/catman/troff.ignore.grep
 
 tgts := $(patsubst %, %$(ext), $(_NONSO))
-
-
-troff_catman_ignore_grep := $(MAKEFILEDIR)/build/catman/troff.ignore.grep
 
 
 _CATMAN_set := $(tgts)
 
 
-$(_CATMAN_set): %$(ext): %.cat.troff $(troff_catman_ignore_grep) $(MK) | $$(@D)/
+$(_CATMAN_set): %$(ext): %.cat.troff $(regexf) $(MK) | $$(@D)/
 	$(info	$(INFO_)TROFF		$@)
 	! ($(TROFF) -mandoc $(TROFFFLAGS_) $(NROFFFLAGS_) <$< 2>&1 >$@ \
-	   | $(GREP) -v -f '$(troff_catman_ignore_grep)' \
+	   | $(GREP) -v -f '$(filter %.grep, $^)' \
 	   || $(TRUE); \
 	) \
 	| $(GREP) ^ >&2
@@ -38,6 +36,7 @@ build-catman-troff: $(_CATMAN_set);
 
 
 undefine ext
+undefine regexf
 undefine tgts
 
 

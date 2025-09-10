@@ -14,17 +14,15 @@ include $(MAKEFILEDIR)/configure/build-depends/mandoc/mandoc.mk
 
 
 ext := .lint-man.mandoc.touch
+regexf := $(MAKEFILEDIR)/lint/man/mandoc.ignore.grep
 
 tgts := $(patsubst %, %$(ext), $(_NONSO))
 
 
-mandoc_man_ignore_grep := $(MAKEFILEDIR)/lint/man/mandoc.ignore.grep
-
-
-$(tgts): %$(ext): % $(mandoc_man_ignore_grep) $(MK) | $$(@D)/
+$(tgts): %$(ext): % $(regexf) $(MK) | $$(@D)/
 	$(info	$(INFO_)MANDOC		$@)
 	! ($(MANDOC) $(MANDOCFLAGS_) $< 2>&1 \
-	   | $(GREP) -v -f '$(mandoc_man_ignore_grep)' \
+	   | $(GREP) -v -f '$(filter %.grep, $^)' \
 	   || $(TRUE); \
 	) \
 	| $(GREP) ^ >&2
@@ -36,6 +34,7 @@ lint-man-mandoc: $(tgts);
 
 
 undefine ext
+undefine regexf
 undefine tgts
 
 
