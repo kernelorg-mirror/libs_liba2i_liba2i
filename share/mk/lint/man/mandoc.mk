@@ -6,8 +6,7 @@ ifndef MAKEFILE_LINT_MAN_MANDOC_INCLUDED
 MAKEFILE_LINT_MAN_MANDOC_INCLUDED := 1
 
 
-include $(MAKEFILEDIR)/build/man/man.mk
-include $(MAKEFILEDIR)/build/man/mdoc.mk
+include $(MAKEFILEDIR)/build/man/nonso.mk
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/touch.mk
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/true.mk
 include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
@@ -16,8 +15,7 @@ include $(MAKEFILEDIR)/configure/build-depends/mandoc/mandoc.mk
 
 ext := .lint-man.mandoc.touch
 
-tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
-
+tgts := $(patsubst %, %$(ext), $(_NONSO))
 
 
 mandoc_man_ignore_grep := $(MAKEFILEDIR)/lint/man/mandoc.ignore.grep
