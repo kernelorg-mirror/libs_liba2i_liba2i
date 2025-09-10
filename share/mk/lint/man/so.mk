@@ -18,7 +18,7 @@ ext := .lint-man.so.touch
 tgts := $(patsubst %, %$(ext), $(_SO_MAN))
 
 
-$(tgts): %.lint-man.so.touch: % $(MK) | $$(@D)/
+$(tgts): %$(ext): % $(MK) | $$(@D)/
 	$(info	$(INFO_)FIND		$@)
 	$(GREP) '^\.so ' <$< \
 	| $(CUT) -f2 -d' ' \

@@ -19,7 +19,7 @@ tgts := $(patsubst %.c, %$(ext), $(_EX_TU_c))
 _EX_TU_o := $(tgts)
 
 
-$(_EX_TU_o): %.o: %.c $(MK)
+$(_EX_TU_o): %$(ext): %.c $(MK)
 	$(info	$(INFO_)CC		$@)
 	$(CC) -c $(CFLAGS_) $(CPPFLAGS_) -o $@ $<
 
