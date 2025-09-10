@@ -19,13 +19,10 @@ ext := .lint-man.quote.touch
 tgts := $(patsubst %, %$(ext), $(_NONSO_MAN) $(_NONSO_MDOC))
 
 
-_LINT_man_quote := $(tgts)
-
-
 quote_Pgrep := $(MAKEFILEDIR)/lint/man/quote.Pgrep
 
 
-$(_LINT_man_quote): %.lint-man.quote.touch: % $(quote_Pgrep) $(MK) | $$(@D)/
+$(tgts): %.lint-man.quote.touch: % $(quote_Pgrep) $(MK) | $$(@D)/
 	$(info	$(INFO_)GREP		$@)
 	$(CAT) <$< \
 	| if $(GREP) -Pf $(quote_Pgrep) >/dev/null; then \
@@ -37,7 +34,7 @@ $(_LINT_man_quote): %.lint-man.quote.touch: % $(quote_Pgrep) $(MK) | $$(@D)/
 
 
 .PHONY: lint-man-quote
-lint-man-quote: $(_LINT_man_quote);
+lint-man-quote: $(tgts);
 
 
 undefine ext
