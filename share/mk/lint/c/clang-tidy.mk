@@ -21,21 +21,21 @@ include $(MAKEFILEDIR)/src/tu.mk
 ext := .lint-c.clang-tidy.touch
 
 
-_LINT_c_TU_h_clang_tidy := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
-_LINT_c_TU_c_clang_tidy := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
-_LINT_c_TU_clang_tidy   := $(_LINT_c_TU_h_clang_tidy) $(_LINT_c_TU_c_clang_tidy)
-_LINT_c_EX_clang_tidy   := $(patsubst %, %$(ext), $(_EX_TU_src))
-_LINT_c_clang_tidy      := $(_LINT_c_TU_clang_tidy) $(_LINT_c_EX_clang_tidy)
+tgts_TU_h := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
+tgts_TU_c := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
+tgts_TU   := $(tgts_TU_h) $(tgts_TU_c)
+tgts_EX   := $(patsubst %, %$(ext), $(_EX_TU_src))
+tgts      := $(tgts_TU) $(tgts_EX)
 
 
-$(_LINT_c_TU_h_clang_tidy): $(builddir)/%$(ext): $(INCLUDEDIR)/%
-$(_LINT_c_TU_c_clang_tidy): $(builddir)/%$(ext): $(SRCLIBDIR)/%
-$(_LINT_c_TU_clang_tidy): %$(ext): | %.d
-$(_LINT_c_EX_clang_tidy): %$(ext): %
-$(_LINT_c_clang_tidy): $(CLANG_TIDY_CONF) $(MK) | $$(@D)/
+$(tgts_TU_h): $(builddir)/%$(ext): $(INCLUDEDIR)/%
+$(tgts_TU_c): $(builddir)/%$(ext): $(SRCLIBDIR)/%
+$(tgts_TU): %$(ext): | %.d
+$(tgts_EX): %$(ext): %
+$(tgts): $(CLANG_TIDY_CONF) $(MK) | $$(@D)/
 
 
-$(_LINT_c_clang_tidy):
+$(tgts):
 	$(info	$(INFO_)CLANG_TIDY	$@)
 	$(CLANG_TIDY) $(CLANG_TIDYFLAGS_) $< -- $(CLANGFLAGS_) $(CPPFLAGS_) 2>&1 \
 	| $(SED) '/generated\.$$/d' >&2
@@ -43,10 +43,15 @@ $(_LINT_c_clang_tidy):
 
 
 .PHONY: lint-c-clang-tidy
-lint-c-clang-tidy: $(_LINT_c_clang_tidy);
+lint-c-clang-tidy: $(tgts);
 
 
 undefine ext
+undefine tgts_TU_h
+undefine tgts_TU_c
+undefine tgts_TU
+undefine tgts_EX
+undefine tgts
 
 
 endif  # include guard

@@ -24,21 +24,21 @@ include $(MAKEFILEDIR)/src/tu.mk
 ext := .lint-c.iwyu.touch
 
 
-_LINT_c_TU_h_iwyu := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
-_LINT_c_TU_c_iwyu := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
-_LINT_c_TU_iwyu   := $(_LINT_c_TU_h_iwyu) $(_LINT_c_TU_c_iwyu)
-_LINT_c_EX_iwyu   := $(patsubst %, %$(ext), $(_EX_TU_src))
-_LINT_c_iwyu      := $(_LINT_c_TU_iwyu) $(_LINT_c_EX_iwyu)
+tgts_TU_h := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
+tgts_TU_c := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
+tgts_TU   := $(tgts_TU_h) $(tgts_TU_c)
+tgts_EX   := $(patsubst %, %$(ext), $(_EX_TU_src))
+tgts      := $(tgts_TU) $(tgts_EX)
 
 
-$(_LINT_c_TU_h_iwyu): $(builddir)/%$(ext): $(INCLUDEDIR)/%
-$(_LINT_c_TU_c_iwyu): $(builddir)/%$(ext): $(SRCLIBDIR)/%
-$(_LINT_c_TU_iwyu): %$(ext): | %.d
-$(_LINT_c_EX_iwyu): %$(ext): %
-$(_LINT_c_iwyu): $(MK) | $$(@D)/
+$(tgts_TU_h): $(builddir)/%$(ext): $(INCLUDEDIR)/%
+$(tgts_TU_c): $(builddir)/%$(ext): $(SRCLIBDIR)/%
+$(tgts_TU): %$(ext): | %.d
+$(tgts_EX): %$(ext): %
+$(tgts): $(MK) | $$(@D)/
 
 
-$(_LINT_c_iwyu):
+$(tgts):
 	$(info	$(INFO_)IWYU		$@)
 	! ($(IWYU) $(IWYUFLAGS_) $(CLANGFLAGS_) $(CPPFLAGS_) $< 2>&1 \
 	   | $(SED) -n '/should add these lines:/,$$p' \
@@ -52,10 +52,15 @@ $(_LINT_c_iwyu):
 
 
 .PHONY: lint-c-iwyu
-lint-c-iwyu: $(_LINT_c_iwyu);
+lint-c-iwyu: $(tgts);
 
 
 undefine ext
+undefine tgts_TU_h
+undefine tgts_TU_c
+undefine tgts_TU
+undefine tgts_EX
+undefine tgts
 
 
 endif  # include guard

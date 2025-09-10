@@ -18,46 +18,52 @@ include $(MAKEFILEDIR)/src/tu.mk
 ext := .lint-c.cppcheck.touch
 
 
-_LINT_c_TU_h_cppcheck := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
-_LINT_c_TU_c_cppcheck := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
-_LINT_c_TU_cppcheck   := $(_LINT_c_TU_h_cppcheck) $(_LINT_c_TU_c_cppcheck)
-_LINT_c_LIB_cppcheck  := $(builddir)/$(libname)$(ext)
-_LINT_c_EX_cppcheck   := $(patsubst %, %$(ext), $(_EX_TU_src))
-_LINT_c_cppcheck      := \
-	$(_LINT_c_TU_cppcheck) \
-	$(_LINT_c_LIB_cppcheck) \
-	$(_LINT_c_EX_cppcheck)
+tgts_TU_h := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
+tgts_TU_c := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
+tgts_TU   := $(tgts_TU_h) $(tgts_TU_c)
+tgts_LIB  := $(builddir)/$(libname)$(ext)
+tgts_EX   := $(patsubst %, %$(ext), $(_EX_TU_src))
+tgts      := \
+	$(tgts_TU) \
+	$(tgts_LIB) \
+	$(tgts_EX)
 
 
-$(_LINT_c_TU_h_cppcheck): $(builddir)/%$(ext): $(INCLUDEDIR)/%
-$(_LINT_c_TU_c_cppcheck): $(builddir)/%$(ext): $(SRCLIBDIR)/%
-$(_LINT_c_TU_cppcheck): %$(ext): | %.d
-$(_LINT_c_LIB_cppcheck): $(TU_c) $(TU_h)
-$(_LINT_c_EX_cppcheck): %$(ext): %
-$(_LINT_c_cppcheck): $(CPPCHECK_SUPPRESS) $(MK) | $$(@D)/
+$(tgts_TU_h): $(builddir)/%$(ext): $(INCLUDEDIR)/%
+$(tgts_TU_c): $(builddir)/%$(ext): $(SRCLIBDIR)/%
+$(tgts_TU): %$(ext): | %.d
+$(tgts_LIB): $(TU_c) $(TU_h)
+$(tgts_EX): %$(ext): %
+$(tgts): $(CPPCHECK_SUPPRESS) $(MK) | $$(@D)/
 
 
-$(_LINT_c_TU_cppcheck):
+$(tgts_TU):
 	$(info	$(INFO_)CPPCHECK	$@)
 	$(CPPCHECK) $(CPPCHECKFLAGS_) -I $(INCLUDEDIR) -I $(srcdir) $<
 	$(TOUCH) $@
 
-$(_LINT_c_LIB_cppcheck):
+$(tgts_LIB):
 	$(info	$(INFO_)CPPCHECK	$@)
 	$(CPPCHECK) $(CPPCHECKFLAGS_) -I $(INCLUDEDIR) -I $(srcdir) $(TU_c) $(TU_h)
 	$(TOUCH) $@
 
-$(_LINT_c_EX_cppcheck):
+$(tgts_EX):
 	$(info	$(INFO_)CPPCHECK	$@)
 	$(CPPCHECK) $(CPPCHECKFLAGS_) $<
 	$(TOUCH) $@
 
 
 .PHONY: lint-c-cppcheck
-lint-c-cppcheck: $(_LINT_c_cppcheck);
+lint-c-cppcheck: $(tgts);
 
 
 undefine ext
+undefine tgts_TU_h
+undefine tgts_TU_c
+undefine tgts_TU
+undefine tgts_LIB
+undefine tgts_EX
+undefine tgts
 
 
 endif  # include guard

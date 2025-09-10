@@ -14,28 +14,39 @@ include $(MAKEFILEDIR)/configure/directory_variables/src.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_LINT_c_TU_h_cpplint := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%.lint-c.cpplint.touch, $(TU_h))
-_LINT_c_TU_c_cpplint := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%.lint-c.cpplint.touch, $(TU_c))
-_LINT_c_TU_cpplint   := $(_LINT_c_TU_h_cpplint) $(_LINT_c_TU_c_cpplint)
-_LINT_c_EX_cpplint   := $(patsubst %, %.lint-c.cpplint.touch, $(_EX_TU_src))
-_LINT_c_cpplint      := $(_LINT_c_TU_cpplint) $(_LINT_c_EX_cpplint)
+ext := .lint-c.cpplint.touch
 
 
-$(_LINT_c_TU_h_cpplint): $(builddir)/%.lint-c.cpplint.touch: $(INCLUDEDIR)/%
-$(_LINT_c_TU_c_cpplint): $(builddir)/%.lint-c.cpplint.touch: $(SRCLIBDIR)/%
-$(_LINT_c_TU_cpplint): %.lint-c.cpplint.touch: | %.d
-$(_LINT_c_EX_cpplint): %.lint-c.cpplint.touch: %
-$(_LINT_c_cpplint): $(CPPLINT_CONF) $(MK) | $$(@D)/
+tgts_TU_h := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
+tgts_TU_c := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
+tgts_TU   := $(tgts_TU_h) $(tgts_TU_c)
+tgts_EX   := $(patsubst %, %$(ext), $(_EX_TU_src))
+tgts      := $(tgts_TU) $(tgts_EX)
 
 
-$(_LINT_c_cpplint):
+$(tgts_TU_h): $(builddir)/%$(ext): $(INCLUDEDIR)/%
+$(tgts_TU_c): $(builddir)/%$(ext): $(SRCLIBDIR)/%
+$(tgts_TU): %$(ext): | %.d
+$(tgts_EX): %$(ext): %
+$(tgts): $(CPPLINT_CONF) $(MK) | $$(@D)/
+
+
+$(tgts):
 	$(info	$(INFO_)CPPLINT		$@)
 	$(CPPLINT) $(CPPLINTFLAGS_) $< >/dev/null
 	$(TOUCH) $@
 
 
 .PHONY: lint-c-cpplint
-lint-c-cpplint: $(_LINT_c_cpplint);
+lint-c-cpplint: $(tgts);
+
+
+undefine ext
+undefine tgts_TU_h
+undefine tgts_TU_c
+undefine tgts_TU
+undefine tgts_EX
+undefine tgts
 
 
 endif  # include guard
