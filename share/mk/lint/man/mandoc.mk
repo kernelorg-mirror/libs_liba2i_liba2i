@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_LINT_MAN_MANDOC_INCLUDED
-MAKEFILE_LINT_MAN_MANDOC_INCLUDED := 1
+MAKEFILE_LINT_MAN_MANDOC_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/man/nonso.mk
@@ -13,10 +13,10 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/mandoc/mandoc.mk
 
 
-ext := .lint-man.mandoc.touch
-regexf := $(MAKEFILEDIR)/lint/man/mandoc.ignore.grep
+ext ::= .lint-man.mandoc.touch
+regexf ::= $(MAKEFILEDIR)/lint/man/mandoc.ignore.grep
 
-tgts := $(patsubst %, %$(ext), $(_NONSO))
+tgts ::= $(patsubst %, %$(ext), $(_NONSO))
 
 
 $(tgts): %$(ext): % $(regexf) $(MK) | $$(@D)/

@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_CONFIGURE_DIRECTORY_VARIABLES_INSTALL_INCLUDED
-MAKEFILE_CONFIGURE_DIRECTORY_VARIABLES_INSTALL_INCLUDED := 1
+MAKEFILE_CONFIGURE_DIRECTORY_VARIABLES_INSTALL_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/directory_variables/src.mk
@@ -11,37 +11,37 @@ include $(MAKEFILEDIR)/configure/version.mk
 
 
 ifndef DESTDIR
-DESTDIR     :=
+DESTDIR     ::=
 endif
 ifndef prefix
-prefix      := /usr/local
+prefix      ::= /usr/local
 endif
 ifndef exec_prefix
-exec_prefix := $(prefix)
+exec_prefix ::= $(prefix)
 endif
 ifndef includedir
-includedir := $(prefix)/include
+includedir  ::= $(prefix)/include
 endif
 ifndef datarootdir
-datarootdir := $(prefix)/share
+datarootdir ::= $(prefix)/share
 endif
 ifndef mandir
-mandir      := $(datarootdir)/man
+mandir      ::= $(datarootdir)/man
 endif
 ifndef docdir
-docdir      := $(datarootdir)/doc/$(projname)
+docdir      ::= $(datarootdir)/doc/$(projname)
 endif
 ifndef htmldir
-htmldir     := $(docdir)/html
+htmldir     ::= $(docdir)/html
 endif
 ifndef pdfdir
-pdfdir      := $(docdir)/pdf
+pdfdir      ::= $(docdir)/pdf
 endif
 ifndef libdir
-libdir      := $(exec_prefix)/lib
+libdir      ::= $(exec_prefix)/lib
 endif
 ifndef pcdir
-pcdir      := $(libdir)/pkgconfig
+pcdir       ::= $(libdir)/pkgconfig
 endif
 
 

@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_CHECK_CATMAN_GREP_INCLUDED
-MAKEFILE_CHECK_CATMAN_GREP_INCLUDED := 1
+MAKEFILE_CHECK_CATMAN_GREP_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/_.mk
@@ -12,12 +12,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/man/man.mk
 
 
-ext := .check-catman.touch
+ext ::= .check-catman.touch
 
-tgts := $(patsubst %.cat.grep, %$(ext), $(_CHECK_catman_grep))
+tgts ::= $(patsubst %.cat.grep, %$(ext), $(_CHECK_catman_grep))
 
 
-_CHECK_catman := $(tgts)
+_CHECK_catman ::= $(tgts)
 
 
 $(_CHECK_catman): %.check-catman.touch: %.cat.grep $(MK) | $$(@D)/

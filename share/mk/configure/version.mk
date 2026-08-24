@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_CONFIGURE_VERSION_INCLUDED
-MAKEFILE_CONFIGURE_VERSION_INCLUDED := 1
+MAKEFILE_CONFIGURE_VERSION_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/echo.mk
@@ -19,46 +19,46 @@ include $(MAKEFILEDIR)/configure/build-depends/sed/sed.mk
 include $(MAKEFILEDIR)/configure/verbose.mk
 
 
-projname      := liba2i
+projname      ::= liba2i
 ifndef VERSION
-VERSION       := $(shell $(GIT) describe --dirty | $(SED) 's/$(projname)-//')
+VERSION       ::= $(shell $(GIT) describe --dirty | $(SED) 's/$(projname)-//')
 endif
 ifndef EXTRAVERSION
-EXTRAVERSION  :=
+EXTRAVERSION  ::=
 endif
 
 
 ifndef DISTVERSION
-DISTVERSION   := $(VERSION)$(EXTRAVERSION)
+DISTVERSION   ::= $(VERSION)$(EXTRAVERSION)
 endif
 ifndef DISTNAME
-DISTNAME      := $(projname)-$(DISTVERSION)
+DISTNAME      ::= $(projname)-$(DISTVERSION)
 endif
 
 
-MAJOR_VERSION := $(shell $(ECHO) $(DISTVERSION) | $(CUT) -f1 -d. )
+MAJOR_VERSION ::= $(shell $(ECHO) $(DISTVERSION) | $(CUT) -f1 -d. )
 ifndef libname
-libname       := $(projname)
+libname       ::= $(projname)
 endif
 ifndef SONAME
-SONAME        := $(libname).so.$(MAJOR_VERSION)
+SONAME        ::= $(libname).so.$(MAJOR_VERSION)
 endif
 ifndef REALNAME
-REALNAME      := $(libname).so.$(DISTVERSION)
+REALNAME      ::= $(libname).so.$(DISTVERSION)
 endif
 ifndef LINKERNAME
-LINKERNAME    := $(libname).so
+LINKERNAME    ::= $(libname).so
 endif
 
 
-DISTFILESCMD := \
+DISTFILESCMD ::= \
 	$(FIND) $(srcdir) -not -type d \
 	| $(GREP) -v '^$(srcdir)/.git$$' \
 	| $(GREP) -v '^$(srcdir)/.git/' \
 	| $(GREP) -v '^$(srcdir)/.tmp/' \
 	| $(SORT)
 
-DISTDATECMD := \
+DISTDATECMD ::= \
 	$(ECHO) '$(DISTVERSION)' \
 	| if $(GREP) -- '-dirty$$' >/dev/null; then \
 		$(DISTFILESCMD) \
@@ -71,7 +71,7 @@ DISTDATECMD := \
 
 
 ifndef DISTDATE
-DISTDATE := $(shell $(DISTDATECMD))
+DISTDATE ::= $(shell $(DISTDATECMD))
 endif
 
 

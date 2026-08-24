@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_LINT_MAN_BLANK_INCLUDED
-MAKEFILE_LINT_MAN_BLANK_INCLUDED := 1
+MAKEFILE_LINT_MAN_BLANK_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/man/nonso.mk
@@ -13,9 +13,9 @@ include $(MAKEFILEDIR)/configure/build-depends/coreutils/touch.mk
 include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 
 
-ext := .lint-man.blank.touch
+ext ::= .lint-man.blank.touch
 
-tgts := $(patsubst %, %$(ext), $(_NONSO))
+tgts ::= $(patsubst %, %$(ext), $(_NONSO))
 
 
 $(tgts): %$(ext): % $(MK) | $$(@D)/

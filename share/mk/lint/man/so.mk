@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_LINT_MAN_SO_INCLUDED
-MAKEFILE_LINT_MAN_SO_INCLUDED := 1
+MAKEFILE_LINT_MAN_SO_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/man/so.mk
@@ -13,9 +13,9 @@ include $(MAKEFILEDIR)/configure/build-depends/findutils/xargs.mk
 include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 
 
-ext := .lint-man.so.touch
+ext ::= .lint-man.so.touch
 
-tgts := $(patsubst %, %$(ext), $(_SO_MAN))
+tgts ::= $(patsubst %, %$(ext), $(_SO_MAN))
 
 
 $(tgts): %$(ext): % $(MK) | $$(@D)/

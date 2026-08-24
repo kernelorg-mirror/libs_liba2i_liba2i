@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_LINT_C_CPPCHECK_INCLUDED
-MAKEFILE_LINT_C_CPPCHECK_INCLUDED := 1
+MAKEFILE_LINT_C_CPPCHECK_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/_.mk
@@ -15,15 +15,15 @@ include $(MAKEFILEDIR)/configure/directory_variables/src.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-ext := .lint-c.cppcheck.touch
+ext ::= .lint-c.cppcheck.touch
 
 
-tgts_TU_h := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
-tgts_TU_c := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
-tgts_TU   := $(tgts_TU_h) $(tgts_TU_c)
-tgts_LIB  := $(builddir)/$(libname)$(ext)
-tgts_EX   := $(patsubst %, %$(ext), $(_EX_TU_src))
-tgts      := \
+tgts_TU_h ::= $(patsubst $(INCLUDEDIR)/%, $(builddir)/%$(ext), $(TU_h))
+tgts_TU_c ::= $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%$(ext), $(TU_c))
+tgts_TU   ::= $(tgts_TU_h) $(tgts_TU_c)
+tgts_LIB  ::= $(builddir)/$(libname)$(ext)
+tgts_EX   ::= $(patsubst %, %$(ext), $(_EX_TU_src))
+tgts      ::= \
 	$(tgts_TU) \
 	$(tgts_LIB) \
 	$(tgts_EX)

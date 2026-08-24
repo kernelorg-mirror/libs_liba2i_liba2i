@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_SRC_MAN_INCLUDED
-MAKEFILE_SRC_MAN_INCLUDED := 1
+MAKEFILE_SRC_MAN_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/sort.mk
@@ -14,28 +14,28 @@ include $(MAKEFILEDIR)/configure/build-depends/sed/sed.mk
 include $(MAKEFILEDIR)/configure/directory_variables/src.mk
 
 
-MANEXT := (\.[[:digit:]]([[:alpha:]][[:alnum:]]*)?\>|\.man)+(\.man|\.in)*$
+MANEXT ::= (\.[[:digit:]]([[:alpha:]][[:alnum:]]*)?\>|\.man)+(\.man|\.in)*$
 
 
-MANPAGES := $(shell $(FIND) $(MANDIR)/* -type f \
+MANPAGES ::= $(shell $(FIND) $(MANDIR)/* -type f \
 		| $(GREP) -E '$(MANEXT)' \
 		| $(SORT) \
 		| $(SED) 's,:,\\:,g')
 
 
 $(foreach s, $(MANSECTIONS),                                                  \
-	$(eval MAN$(s)PAGES :=                                                \
+	$(eval MAN$(s)PAGES ::=                                               \
 		$(filter $(MAN$(s)DIR)/%,                                     \
 			$(filter %.$(s),                                      \
 				$(MANPAGES)))))
 
 
-NONSO := $(shell $(FIND) $(MANDIR)/* -type f \
+NONSO ::= $(shell $(FIND) $(MANDIR)/* -type f \
 		| $(GREP) -E '$(MANEXT)' \
 		| $(XARGS) $(GREP) -l -e '^\.TH ' -e '^\.Dt ' \
 		| $(SORT) \
 		| $(SED) 's,:,\\:,g')
-SO_MAN := $(filter-out $(NONSO), $(MANPAGES))
+SO_MAN ::= $(filter-out $(NONSO), $(MANPAGES))
 
 
 endif  # include guard

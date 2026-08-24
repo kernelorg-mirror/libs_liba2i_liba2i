@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_LIB_STATIC_INCLUDED
-MAKEFILE_BUILD_LIB_STATIC_INCLUDED := 1
+MAKEFILE_BUILD_LIB_STATIC_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/_.mk
@@ -18,7 +18,7 @@ include $(MAKEFILEDIR)/configure/directory_variables/build.mk
 include $(MAKEFILEDIR)/configure/version.mk
 
 
-_LIB_a := $(builddir)/$(libname).a
+_LIB_a ::= $(builddir)/$(libname).a
 
 
 $(_LIB_a): %.a: $(_TU_o) $(MK) | $$(@D)/

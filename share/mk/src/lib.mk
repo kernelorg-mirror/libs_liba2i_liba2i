@@ -3,14 +3,14 @@
 
 
 ifndef MAKEFILE_SRC_LIB_INCLUDED
-MAKEFILE_SRC_LIB_INCLUDED := 1
+MAKEFILE_SRC_LIB_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/directory_variables/src.mk
 include $(MAKEFILEDIR)/configure/version.mk
 
 
-LIB_pc := $(PCDIR)/$(libname)-uninstalled.pc
+LIB_pc ::= $(PCDIR)/$(libname)-uninstalled.pc
 
 
 endif  # include guard

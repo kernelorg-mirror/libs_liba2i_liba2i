@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_INSTALL_DEV_PC_INCLUDED
-MAKEFILE_INSTALL_DEV_PC_INCLUDED := 1
+MAKEFILE_INSTALL_DEV_PC_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/dev/pc.mk
@@ -15,10 +15,10 @@ include $(MAKEFILEDIR)/configure/directory_variables/install.mk
 include $(MAKEFILEDIR)/install/_.mk
 
 
-_pcdir := $(DESTDIR)$(pcdir)
+_pcdir ::= $(DESTDIR)$(pcdir)
 
 
-_lib_pc := $(_pcdir)/$(libname).pc
+_lib_pc ::= $(_pcdir)/$(libname).pc
 
 
 $(_lib_pc): $(LIB_pc) $(MK) | $$(@D)/

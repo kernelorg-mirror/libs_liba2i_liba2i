@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_LIB_SHARED_INCLUDED
-MAKEFILE_BUILD_LIB_SHARED_INCLUDED := 1
+MAKEFILE_BUILD_LIB_SHARED_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/binutils/ld.mk
@@ -15,11 +15,11 @@ include $(MAKEFILEDIR)/configure/version.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_REALNAME   := $(builddir)/$(REALNAME)
-_SONAME     := $(builddir)/$(SONAME)
-_LINKERNAME := $(builddir)/$(LINKERNAME)
+_REALNAME   ::= $(builddir)/$(REALNAME)
+_SONAME     ::= $(builddir)/$(SONAME)
+_LINKERNAME ::= $(builddir)/$(LINKERNAME)
 
-_REALNAME_ALLO := $(_REALNAME).allO.touch
+_REALNAME_ALLO ::= $(_REALNAME).allO.touch
 
 
 $(_REALNAME_ALLO): %.so.$(DISTVERSION).allO.touch: $(TU_h) $(TU_c) $(MK) $(LIB_pc) | $$(@D)/

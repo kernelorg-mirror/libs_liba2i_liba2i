@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_CHECK_LIB_INCLUDED
-MAKEFILE_CHECK_LIB_INCLUDED := 1
+MAKEFILE_CHECK_LIB_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/dev/pc.mk
@@ -22,12 +22,12 @@ include $(MAKEFILEDIR)/install/lib/static.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-TESTS_c   := $(shell $(FIND) $(TESTSDIR) -type f | $(GREP) '\.c$$' | $(SORT))
-TESTS_sh  := $(shell $(FIND) $(TESTSDIR) -type f | $(GREP) '\.sh$$' | $(SORT))
-_TESTS_c  := $(patsubst $(srcdir)/share/%, $(builddir)/%.check, $(TESTS_c))
-_TESTS_sh := $(patsubst $(srcdir)/share/%, $(builddir)/%.check.touch, $(TESTS_sh))
-_tests_c  := $(patsubst $(srcdir)/share/%, $(builddir)/%.installcheck, $(TESTS_c))
-_tests_sh := $(patsubst $(srcdir)/share/%, $(builddir)/%.installcheck.touch, $(TESTS_sh))
+TESTS_c   ::= $(shell $(FIND) $(TESTSDIR) -type f | $(GREP) '\.c$$' | $(SORT))
+TESTS_sh  ::= $(shell $(FIND) $(TESTSDIR) -type f | $(GREP) '\.sh$$' | $(SORT))
+_TESTS_c  ::= $(patsubst $(srcdir)/share/%, $(builddir)/%.check, $(TESTS_c))
+_TESTS_sh ::= $(patsubst $(srcdir)/share/%, $(builddir)/%.check.touch, $(TESTS_sh))
+_tests_c  ::= $(patsubst $(srcdir)/share/%, $(builddir)/%.installcheck, $(TESTS_c))
+_tests_sh ::= $(patsubst $(srcdir)/share/%, $(builddir)/%.installcheck.touch, $(TESTS_sh))
 
 
 $(_TESTS_c): $(builddir)/%.check: $(srcdir)/share/% \

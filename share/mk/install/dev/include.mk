@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_INSTALL_DEV_INCLUDE_INCLUDED
-MAKEFILE_INSTALL_DEV_INCLUDE_INCLUDED := 1
+MAKEFILE_INSTALL_DEV_INCLUDE_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/install.mk
@@ -13,10 +13,10 @@ include $(MAKEFILEDIR)/install/_.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_includedir := $(DESTDIR)$(includedir)
+_includedir ::= $(DESTDIR)$(includedir)
 
 
-_tu_h := $(patsubst $(INCLUDEDIR)/%, $(_includedir)/%, $(TU_h))
+_tu_h ::= $(patsubst $(INCLUDEDIR)/%, $(_includedir)/%, $(TU_h))
 
 
 $(_tu_h): $(_includedir)/%: $(INCLUDEDIR)/% $(MK) | $$(@D)/

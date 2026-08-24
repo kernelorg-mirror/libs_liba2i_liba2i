@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_INSTALL_LIB_SHARED_INCLUDED
-MAKEFILE_INSTALL_LIB_SHARED_INCLUDED := 1
+MAKEFILE_INSTALL_LIB_SHARED_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/lib/shared.mk
@@ -13,9 +13,9 @@ include $(MAKEFILEDIR)/configure/version.mk
 include $(MAKEFILEDIR)/install/lib/_.mk
 
 
-_realname   := $(_libdir)/$(REALNAME)
-_soname     := $(_libdir)/$(SONAME)
-_linkername := $(_libdir)/$(LINKERNAME)
+_realname   ::= $(_libdir)/$(REALNAME)
+_soname     ::= $(_libdir)/$(SONAME)
+_linkername ::= $(_libdir)/$(LINKERNAME)
 
 
 $(_realname): $(_REALNAME) $(MK) | $$(@D)/

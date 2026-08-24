@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_PS_TROFF_INCLUDED
-MAKEFILE_BUILD_PS_TROFF_INCLUDED := 1
+MAKEFILE_BUILD_PS_TROFF_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/_.mk
@@ -12,12 +12,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
-ext := .ps.set
+ext ::= .ps.set
 
-tgts := $(patsubst %, %$(ext), $(_NONSO))
+tgts ::= $(patsubst %, %$(ext), $(_NONSO))
 
 
-_PSMAN_set  := $(tgts)
+_PSMAN_set ::= $(tgts)
 
 
 $(_PSMAN_set): %$(ext): %.ps.troff $(MK) | $$(@D)/

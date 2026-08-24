@@ -3,17 +3,17 @@
 
 
 ifndef MAKEFILE_BUILD_EX_LD_INCLUDED
-MAKEFILE_BUILD_EX_LD_INCLUDED := 1
+MAKEFILE_BUILD_EX_LD_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/examples/cc.mk
 include $(MAKEFILEDIR)/configure/build-depends/binutils/ld.mk
 
 
-tgts := $(patsubst %.o, %, $(_EX_TU_o))
+tgts ::= $(patsubst %.o, %, $(_EX_TU_o))
 
 
-_EX_TU_bin := $(tgts)
+_EX_TU_bin ::= $(tgts)
 
 
 $(_EX_TU_bin): %: %.o $(MK)

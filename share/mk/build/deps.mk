@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_DEPS_INCLUDED
-MAKEFILE_BUILD_DEPS_INCLUDED := 1
+MAKEFILE_BUILD_DEPS_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/gcc/cc.mk
@@ -16,9 +16,9 @@ include $(MAKEFILEDIR)/src/lib.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_TU_h_d := $(patsubst $(INCLUDEDIR)/%, $(builddir)/%.d, $(TU_h))
-_TU_c_d := $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%.d, $(TU_c))
-_TU_d   := $(_TU_h_d) $(_TU_c_d)
+_TU_h_d ::= $(patsubst $(INCLUDEDIR)/%, $(builddir)/%.d, $(TU_h))
+_TU_c_d ::= $(patsubst $(SRCLIBDIR)/%,  $(builddir)/%.d, $(TU_c))
+_TU_d   ::= $(_TU_h_d) $(_TU_c_d)
 
 
 DEPTARGETS  = \

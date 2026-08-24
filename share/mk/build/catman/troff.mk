@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_CATMAN_TROFF_INCLUDED
-MAKEFILE_BUILD_CATMAN_TROFF_INCLUDED := 1
+MAKEFILE_BUILD_CATMAN_TROFF_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/man/nonso.mk
@@ -13,13 +13,13 @@ include $(MAKEFILEDIR)/configure/build-depends/groff-base/nroff.mk
 include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
-ext := .cat.set
-regexf := $(MAKEFILEDIR)/build/catman/troff.ignore.grep
+ext ::= .cat.set
+regexf ::= $(MAKEFILEDIR)/build/catman/troff.ignore.grep
 
-tgts := $(patsubst %, %$(ext), $(_NONSO))
+tgts ::= $(patsubst %, %$(ext), $(_NONSO))
 
 
-_CATMAN_set := $(tgts)
+_CATMAN_set ::= $(tgts)
 
 
 $(_CATMAN_set): %$(ext): %.cat.troff $(regexf) $(MK) | $$(@D)/

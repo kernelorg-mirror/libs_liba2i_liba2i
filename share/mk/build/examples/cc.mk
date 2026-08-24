@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_EX_CC_INCLUDED
-MAKEFILE_BUILD_EX_CC_INCLUDED := 1
+MAKEFILE_BUILD_EX_CC_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/examples/src.mk
@@ -11,12 +11,12 @@ include $(MAKEFILEDIR)/configure/build-depends/gcc/cc.mk
 include $(MAKEFILEDIR)/configure/build-depends/cpp/cpp.mk
 
 
-ext := .o
+ext ::= .o
 
-tgts := $(patsubst %.c, %$(ext), $(_EX_TU_c))
+tgts ::= $(patsubst %.c, %$(ext), $(_EX_TU_c))
 
 
-_EX_TU_o := $(tgts)
+_EX_TU_o ::= $(tgts)
 
 
 $(_EX_TU_o): %$(ext): %.c $(MK)

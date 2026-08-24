@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_CONFIGURE_BUILD_DEPENDS_GCC_CC_INCLUDED
-MAKEFILE_CONFIGURE_BUILD_DEPENDS_GCC_CC_INCLUDED := 1
+MAKEFILE_CONFIGURE_BUILD_DEPENDS_GCC_CC_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/echo.mk
@@ -13,11 +13,11 @@ include $(MAKEFILEDIR)/configure/verbose.mk
 
 
 ifndef CC
-CC := gcc
+CC ::= gcc
 endif
 
 
-CC_VENDOR := \
+CC_VENDOR ::= \
 	$(shell \
 		$(CC) -v 2>&1 \
 		| $(SED) -n '1p;$$p' \
@@ -29,7 +29,7 @@ CC_VENDOR := \
 	)
 
 
-CC_HAS_FFAT_LTO_OBJECTS := \
+CC_HAS_FFAT_LTO_OBJECTS ::= \
 	$(shell \
 		$(CC) -Werror -ffat-lto-objects -S -x c -o /dev/null /dev/null $(HIDE_ERR) \
 		&& $(ECHO) yes \
@@ -37,7 +37,7 @@ CC_HAS_FFAT_LTO_OBJECTS := \
 	)
 
 
-COMMON_CFLAGS := \
+COMMON_CFLAGS ::= \
 	-O3 \
 	-flto \
 	-Wall \
@@ -49,10 +49,10 @@ COMMON_CFLAGS := \
 	-Wwrite-strings
 
 
-GCC_CFLAGS := -fanalyzer
+GCC_CFLAGS ::= -fanalyzer
 
 
-CLANG_CFLAGS := \
+CLANG_CFLAGS ::= \
 	-Weverything \
 	-Wno-c++98-compat \
 	-Wno-empty-translation-unit \
@@ -64,7 +64,7 @@ CLANG_CFLAGS := \
 	-Wno-unused-macros
 
 
-DEFAULT_CFLAGS := $(COMMON_CFLAGS)
+DEFAULT_CFLAGS ::= $(COMMON_CFLAGS)
 
 ifeq ($(CC_VENDOR),gcc)
 DEFAULT_CFLAGS += $(GCC_CFLAGS)
@@ -77,10 +77,10 @@ DEFAULT_CFLAGS += -ffat-lto-objects
 endif
 
 ifndef CFLAGS
-CFLAGS         :=
+CFLAGS         ::=
 endif
 ifndef CFLAGS_
-CFLAGS_        := $(DEFAULT_CFLAGS) $(CFLAGS)
+CFLAGS_        ::= $(DEFAULT_CFLAGS) $(CFLAGS)
 endif
 
 

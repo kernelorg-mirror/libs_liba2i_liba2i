@@ -3,13 +3,13 @@
 
 
 ifndef MAKEFILE_INSTALL_LIB_INCLUDED
-MAKEFILE_INSTALL_LIB_INCLUDED := 1
+MAKEFILE_INSTALL_LIB_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/directory_variables/install.mk
 
 
-_libdir := $(DESTDIR)$(libdir)
+_libdir ::= $(DESTDIR)$(libdir)
 
 
 .PHONY: install-lib

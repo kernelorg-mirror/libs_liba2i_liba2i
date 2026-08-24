@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_HTML_TROFF_INCLUDED
-MAKEFILE_BUILD_HTML_TROFF_INCLUDED := 1
+MAKEFILE_BUILD_HTML_TROFF_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/build/man/nonso.mk
@@ -11,12 +11,12 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/build-depends/groff-base/troff.mk
 
 
-ext := .html.set
+ext ::= .html.set
 
-tgts := $(patsubst %, %$(ext), $(_NONSO))
+tgts ::= $(patsubst %, %$(ext), $(_NONSO))
 
 
-_HTMLMAN_set  := $(tgts)
+_HTMLMAN_set ::= $(tgts)
 
 
 $(_HTMLMAN_set): %$(ext): %.eqn $(MK) | $$(@D)/

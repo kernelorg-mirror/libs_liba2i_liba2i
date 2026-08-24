@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_OBJ_CC_INCLUDED
-MAKEFILE_BUILD_OBJ_CC_INCLUDED := 1
+MAKEFILE_BUILD_OBJ_CC_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/gcc/cc.mk
@@ -15,7 +15,7 @@ include $(MAKEFILEDIR)/src/lib.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_TU_s := $(patsubst $(SRCLIBDIR)/%, $(builddir)/%.s, $(TU_c))
+_TU_s ::= $(patsubst $(SRCLIBDIR)/%, $(builddir)/%.s, $(TU_c))
 
 
 $(_TU_s): %.s: $(MK) $(LIB_pc) | %.d $$(@D)/

@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_OBJ_AS_INCLUDED
-MAKEFILE_BUILD_OBJ_AS_INCLUDED := 1
+MAKEFILE_BUILD_OBJ_AS_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/binutils/as.mk
@@ -14,7 +14,7 @@ include $(MAKEFILEDIR)/src/lib.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_TU_o := $(patsubst $(SRCLIBDIR)/%, $(builddir)/%.o, $(TU_c))
+_TU_o ::= $(patsubst $(SRCLIBDIR)/%, $(builddir)/%.o, $(TU_c))
 
 
 $(_TU_o): %.o: $(MK) $(LIB_pc) | %.d $$(@D)/

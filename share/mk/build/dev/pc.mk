@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_DEV_PC_INCLUDED
-MAKEFILE_BUILD_DEV_PC_INCLUDED := 1
+MAKEFILE_BUILD_DEV_PC_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/pkgconf/pkgconf.mk
@@ -13,7 +13,7 @@ include $(MAKEFILEDIR)/configure/version.mk
 include $(MAKEFILEDIR)/src/lib.mk
 
 
-_LIB_pc_u := $(builddir)/$(libname)-uninstalled.pc
+_LIB_pc_u ::= $(builddir)/$(libname)-uninstalled.pc
 
 
 $(_LIB_pc_u): $(LIB_pc) $(MK) | $$(@D)/

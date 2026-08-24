@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_SRC_TU_INCLUDED
-MAKEFILE_SRC_TU_INCLUDED := 1
+MAKEFILE_SRC_TU_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/sort.mk
@@ -12,8 +12,8 @@ include $(MAKEFILEDIR)/configure/build-depends/grep/grep.mk
 include $(MAKEFILEDIR)/configure/directory_variables/src.mk
 
 
-TU_h := $(shell $(FIND) $(INCLUDEDIR) -type f | $(GREP) '\.h$$' | $(SORT))
-TU_c := $(shell $(FIND) $(SRCLIBDIR)  -type f | $(GREP) '\.c$$' | $(SORT))
+TU_h ::= $(shell $(FIND) $(INCLUDEDIR) -type f | $(GREP) '\.h$$' | $(SORT))
+TU_c ::= $(shell $(FIND) $(SRCLIBDIR)  -type f | $(GREP) '\.c$$' | $(SORT))
 
 
 endif  # include guard

@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_BUILD_OBJ_CPP_INCLUDED
-MAKEFILE_BUILD_OBJ_CPP_INCLUDED := 1
+MAKEFILE_BUILD_OBJ_CPP_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/cpp/cpp.mk
@@ -14,7 +14,7 @@ include $(MAKEFILEDIR)/src/lib.mk
 include $(MAKEFILEDIR)/src/tu.mk
 
 
-_TU_i := $(patsubst $(SRCLIBDIR)/%, $(builddir)/%.i, $(TU_c))
+_TU_i ::= $(patsubst $(SRCLIBDIR)/%, $(builddir)/%.i, $(TU_c))
 
 
 $(_TU_i): %.i: $(MK) $(LIB_pc) | %.d $$(@D)/

@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_CONFIGURE_BUILD_DEPENDS_BINUTILS_LD_INCLUDED
-MAKEFILE_CONFIGURE_BUILD_DEPENDS_BINUTILS_LD_INCLUDED := 1
+MAKEFILE_CONFIGURE_BUILD_DEPENDS_BINUTILS_LD_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/cpp/cpp.mk
@@ -16,11 +16,11 @@ include $(MAKEFILEDIR)/configure/version.mk
 
 
 ifndef LD
-LD := $(CC) $(CFLAGS_) $(CPPFLAGS_)
+LD ::= $(CC) $(CFLAGS_) $(CPPFLAGS_)
 endif
 
 
-LD_HAS_FUSE_LINKER_PLUGIN := \
+LD_HAS_FUSE_LINKER_PLUGIN ::= \
 	$(shell \
 		$(ECHO) 'int main(void) {}' \
 		| $(LD) -fuse-linker-plugin -x c -o /dev/null /dev/stdin $(HIDE_ERR) \
@@ -29,7 +29,7 @@ LD_HAS_FUSE_LINKER_PLUGIN := \
 	)
 
 
-DEFAULT_LDFLAGS := \
+DEFAULT_LDFLAGS ::= \
 	-shared \
 	-Wl,-soname,$(SONAME) \
 	-Wl,--as-needed \
@@ -44,21 +44,21 @@ DEFAULT_LDFLAGS += -fuse-linker-plugin
 endif
 
 ifndef LDFLAGS
-LDFLAGS         :=
+LDFLAGS         ::=
 endif
 ifndef LDFLAGS_
-LDFLAGS_        := $(DEFAULT_LDFLAGS) $(LDFLAGS)
+LDFLAGS_        ::= $(DEFAULT_LDFLAGS) $(LDFLAGS)
 endif
 
 
-DEFAULT_LDLIBS := \
+DEFAULT_LDLIBS ::= \
 	$(filter-out -la2i, $(shell $(PKGCONF_CMD) --libs-only-l $(pc_reqs) $(HIDE_ERR))) \
 	$(shell $(SED) -n '/^Libs.private: /s///p' $(LIB_pc))
 ifndef LDLIBS
-LDLIBS         :=
+LDLIBS         ::=
 endif
 ifndef LDLIBS_
-LDLIBS_        := $(DEFAULT_LDLIBS) $(LDLIBS)
+LDLIBS_        ::= $(DEFAULT_LDLIBS) $(LDLIBS)
 endif
 
 

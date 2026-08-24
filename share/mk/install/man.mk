@@ -3,7 +3,7 @@
 
 
 ifndef MAKEFILE_INSTALL_MAN_INCLUDED
-MAKEFILE_INSTALL_MAN_INCLUDED := 1
+MAKEFILE_INSTALL_MAN_INCLUDED ::= 1
 
 
 include $(MAKEFILEDIR)/configure/build-depends/coreutils/cat.mk
@@ -21,18 +21,18 @@ include $(MAKEFILEDIR)/install/_.mk
 include $(MAKEFILEDIR)/src/man.mk
 
 
-_mandir := $(DESTDIR)$(mandir)
+_mandir ::= $(DESTDIR)$(mandir)
 $(foreach s, $(MANSECTIONS),                                                  \
-	$(eval _man$(s)dir := $(DESTDIR)$(man$(s)dir)))
+	$(eval _man$(s)dir ::= $(DESTDIR)$(man$(s)dir)))
 
 $(foreach s, $(MANSECTIONS),                                                  \
-	$(eval _man$(s)pages :=                                               \
+	$(eval _man$(s)pages ::=                                               \
 		$(patsubst $(MAN$(s)DIR)/%.$(s), $(_man$(s)dir)/%$(man$(s)ext), \
 			$(MAN$(s)PAGES))))
-_manpages := $(foreach s, $(MANSECTIONS), $(_man$(s)pages))
+_manpages ::= $(foreach s, $(MANSECTIONS), $(_man$(s)pages))
 
 $(foreach s, $(MANSECTIONS),                                                  \
-	$(eval _man$(s)pages_rm :=                                            \
+	$(eval _man$(s)pages_rm ::=                                            \
 		$(addsuffix -rm,                                              \
 			$(subst :,\:,                                         \
 				$(wildcard $(_man$(s)pages))))))
