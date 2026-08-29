@@ -13,7 +13,7 @@ include $(MAKEFILEDIR)/configure/verbose.mk
 
 
 ifndef CC
-CC ::= gcc
+CC ::= cc
 endif
 
 
