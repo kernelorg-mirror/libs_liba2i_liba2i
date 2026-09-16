@@ -31,12 +31,6 @@ $(foreach s, $(MANSECTIONS),                                                  \
 			$(MAN$(s)PAGES))))
 _manpages ::= $(foreach s, $(MANSECTIONS), $(_man$(s)pages))
 
-$(foreach s, $(MANSECTIONS),                                                  \
-	$(eval _man$(s)pages_rm ::=                                            \
-		$(addsuffix -rm,                                              \
-			$(subst :,\:,                                         \
-				$(wildcard $(_man$(s)pages))))))
-
 
 $(foreach s, $(MANSECTIONS),                                                  \
 	$(eval $(_man$(s)pages):                                              \
@@ -66,13 +60,6 @@ $(foreach s, $(MANSECTIONS),                                                  \
 	$(eval install-man$(s): $(_man$(s)pages);))
 .PHONY: install-man
 install-man: $(foreach s, $(MANSECTIONS), install-man$(s));
-
-$(foreach s, $(MANSECTIONS),                                                  \
-	$(eval .PHONY: uninstall-man$(s)))
-$(foreach s, $(MANSECTIONS),                                                  \
-	$(eval uninstall-man$(s): $(_man$(s)pages_rm);))
-.PHONY: uninstall-man
-uninstall-man: $(foreach s, $(MANSECTIONS), uninstall-man$(s));
 
 
 endif  # include guard
