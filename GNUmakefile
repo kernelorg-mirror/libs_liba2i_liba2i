@@ -9,6 +9,7 @@ SHELL       := bash
 MAKEFLAGS += --no-builtin-rules
 MAKEFLAGS += --no-builtin-variables
 MAKEFLAGS += --warn-undefined-variables
+MAKEFLAGS += --silent
 
 
 srcdir      := .
@@ -60,7 +61,6 @@ help:
 
 
 .DELETE_ON_ERROR:
-.SILENT:
 FORCE:
 
 
