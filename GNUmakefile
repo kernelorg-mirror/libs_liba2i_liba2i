@@ -29,7 +29,7 @@ INFO_ ::=
 
 
 .PHONY: all
-all: build;
+all: build-all;
 
 
 .SECONDEXPANSION:
@@ -48,9 +48,9 @@ nothing:;
 .PHONY: help
 help:
 	$(info	$(INFO_)Common targets:)
-	$(info	$(INFO_)	all			Synonym of 'build')
-	$(info	$(INFO_)	build			Build the usual stuff)
-	$(info	$(INFO_)	build-all		Build everything)
+	$(info	$(INFO_)	all			Synonym of 'build-all')
+	$(info	$(INFO_)	build			Build everything)
+	$(info	$(INFO_)	build-all		Build all the usual stuff)
 	$(info	$(INFO_)	check			Check the results of the build)
 	$(info	$(INFO_)	clean			Remove all temporary files)
 	$(info	$(INFO_)	dist			Produce the release tarball)

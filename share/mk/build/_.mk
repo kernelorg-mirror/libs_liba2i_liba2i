@@ -12,8 +12,8 @@ include $(MAKEFILEDIR)/configure/directory_variables/build.mk
 _MANDIR ::= $(builddir)/man
 
 
-.PHONY: build-all
-build-all: \
+.PHONY: build
+build: \
 	build-catman \
 	build-dev \
 	build-html \
@@ -24,8 +24,8 @@ build-all: \
 	build-ps \
 	build-ex;
 
-.PHONY: build
-build: \
+.PHONY: build-all
+build-all: \
 	build-dev \
 	build-lib-shared \
 	build-man;
