@@ -1,1 +1,0 @@
-share/doc/contributing.d
