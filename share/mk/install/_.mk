@@ -14,8 +14,8 @@ include $(MAKEFILEDIR)/configure/build-depends/coreutils/install.mk
 	+$(INSTALL_DIR) $@
 
 
-.PHONY: install-all
-install-all: install-dev install-lib install-man;
+.PHONY: install-everything
+install-everything: install-dev install-lib install-man;
 
 .PHONY: install
 install: install-dev install-lib-shared install-man;
