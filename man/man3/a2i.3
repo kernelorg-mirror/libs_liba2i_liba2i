@@ -71,7 +71,11 @@ depending on the prefix
 .RB (\[dq] 0b \[dq]
 or
 .RB \[dq] 0B \[dq],
-.RB \[dq] 0 \[dq],
+.RB \[dq] 0 \[dq]
+or
+.RB \[dq] 0o \[dq]
+or
+.RB \[dq] 0O \[dq],
 none, or
 .RB \[dq] 0x \[dq]
 or
@@ -182,6 +186,18 @@ a leading
 or
 .B \[dq]0B\[dq]
 are interpreted as base 2
+if libc supports that base in
+.BR strtol (3).
+.P
+If
+.I base
+is
+.BR 0 ,
+a leading
+.B \[dq]0o\[dq]
+or
+.B \[dq]0O\[dq]
+are interpreted as base 8
 if libc supports that base in
 .BR strtol (3).
 .
