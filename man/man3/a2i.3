@@ -36,13 +36,151 @@ String-to-integer library
 .
 .
 .SH Description
-This macro is like
-.BR a2si (3)
+This macro
+converts the initial portion of the string pointed to by
+.I s
+to an integer using base
+.IR base ,
+ensures that the number is in the range
+.RI [ min ,\~ max ]
+and stores it in
+.IR *n .
+.P
+It is similar to
+.BR strtoi (3bsd)
 and
-.BR a2ui (3),
-but works with all integer types.
+.BR strtou (3bsd),
+which themselves are similar to
+.BR strtol (3)
+and
+.BR strtou (3).
+.P
+The
+.I base
+must a value in the range
+.RB [ 2 ,\~ 36 ],
+or the special value
+.BR 0 ,
+which means either
+.BR 8 ,
+.BR 10 ,
+or
+.BR 16 ,
+depending on the prefix
+.RI ( \[dq]0\[dq] ,
+none, or
+.IR \[dq]0x\[dq] ,
+respectively).
+.P
+If
+.I endp
+is not a null pointer,
+these functions
+store the address of the first invalid character in
+.IR *endp .
+.P
+These functions always write to
+.IR *n .
+.IP \[bu] 3
+The value parsed if it's in the range,
+or the closest value in the range otherwise.
+.IP \[bu] 3
+.B 0
+if no value was parsed,
+or the closest value in the range if
+.B 0
+is not in the range.
+.
+.SS QChar
+This macro is implemented with const-generic wrapper macros.
+It decides the const-ness of
+.I endp
+depending on the const-ness of the input
+.IR s .
+So, if
+.I s
+is of type
+.IR const\~char\~* ,
+.I endp
+will be of type
+.IR const\~char\~** ;
+and if
+.I s
+is of type
+.IR char\~* ,
+.I endp
+will be of type
+.IR char\~** .
+.
+.SS Default parameters
+.I min
+and/or
+.I max
+can be empty parameters,
+in which case,
+their default values are used.
+.
+.SS Leading white space
+These functions reject leading white space.
+.
+.
+.SH Return value
+On success,
+0 is returned.
+On error,
+-1 is returned,
+and
+.I errno
+is set to indicate the error.
+.
+.
+.SH Errors
+.TP
+.B EINVAL
+The
+.I base
+is not in the range
+.RB [ 2 ,\~ 36 ]
+nor
+.BR 0 .
+.TP
+.B ECANCELED
+The string did not contain any characters that were converted.
+.TP
+.B ERANGE
+The parsed number was out of range.
+.TP
+.B ENOTSUP
+The string contained non-numeric characters after a valid number.
+.
+.
+.SH CAVEATS
+If 
+.I T
+is an unsigned integer type,
+this macro rejects negative values
+instead of silently wrapping them around
+(both
+.BR strtoul (3)
+and
+.BR strtou (3bsd)
+wrap around negative values before checking for overflow).
+.
+.
+.SH Examples
+.EX
+if (a2i(pid_t, &pid, s, NULL, 10, 1,) == \-1)
+	goto err;
+.EE
 .
 .
 .SH See also
-.BR a2si (3),
-.BR a2ui (3)
+.BR atof (3),
+.BR atoi (3),
+.BR strtod (3),
+.BR strtoimax (3),
+.BR strtoumax (3),
+.BR strtol (3),
+.BR strtoul (3),
+.BR strtoi (3),
+.BR strtou (3)
