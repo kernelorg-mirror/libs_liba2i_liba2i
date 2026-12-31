@@ -68,10 +68,14 @@ which means either
 or
 .BR 16 ,
 depending on the prefix
-.RB (\[dq] 0b \[dq],
+.RB (\[dq] 0b \[dq]
+or
+.RB \[dq] 0B \[dq],
 .RB \[dq] 0 \[dq],
 none, or
-.RB \[dq] 0x \[dq],
+.RB \[dq] 0x \[dq]
+or
+.RB \[dq] 0X \[dq],
 respectively).
 .P
 If
@@ -173,8 +177,11 @@ If
 .I base
 is
 .BR 0 ,
+a leading
 .B \[dq]0b\[dq]
-is interpreted as base 2
+or
+.B \[dq]0B\[dq]
+are interpreted as base 2
 if libc supports that base in
 .BR strtol (3).
 .
