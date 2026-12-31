@@ -62,12 +62,14 @@ must a value in the range
 or the special value
 .BR 0 ,
 which means either
+.BR 2 ,
 .BR 8 ,
 .BR 10 ,
 or
 .BR 16 ,
 depending on the prefix
-.RI ( \[dq]0\[dq] ,
+.RI ( \[dq]0b\[dq] ,
+.IR \[dq]0\[dq] ,
 none, or
 .IR \[dq]0x\[dq] ,
 respectively).
@@ -165,6 +167,16 @@ instead of silently wrapping them around
 and
 .BR strtou (3bsd)
 wrap around negative values before checking for overflow).
+.
+.SS base
+If
+.I base
+is
+.BR 0 ,
+.B \[dq]0b\[dq]
+is interpreted as base 2
+if libc supports that base in
+.BR strtol (3).
 .
 .
 .SH Examples
