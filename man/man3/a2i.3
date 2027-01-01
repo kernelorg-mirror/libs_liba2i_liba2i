@@ -184,15 +184,12 @@ If
 .I T
 is an unsigned integer type,
 this macro rejects negative values
-instead of silently wrapping them around
-(both
-.BR strtoul (3)
-and
-.BR strtou (3bsd)
-wrap around negative values before checking for overflow).
+instead of silently wrapping them around,
+unlike the functions it supersedes.
 .
 .SS Leading white space
-This macro rejects leading white space.
+This macro rejects leading white space,
+unlike the functions it supersedes.
 .
 .SS base
 If
