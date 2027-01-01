@@ -61,6 +61,7 @@ CLANG_CFLAGS ::= \
 	-Wno-gnu-statement-expression \
 	-Wno-language-extension-token \
 	-Wno-pre-c11-compat \
+	-Wno-unsafe-buffer-usage \
 	-Wno-unused-macros
 
 
