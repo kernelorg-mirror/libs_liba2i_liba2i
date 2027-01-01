@@ -89,7 +89,7 @@ these functions
 store the address of the first invalid character in
 .IR *endp .
 .P
-These functions always write to
+This macro always writes to
 .IR *n .
 .IP \[bu] 3
 The value parsed if it's in the range,
@@ -178,7 +178,7 @@ and
 wrap around negative values before checking for overflow).
 .
 .SS Leading white space
-These functions reject leading white space.
+This macro rejects leading white space.
 .
 .SS base
 If
