@@ -126,7 +126,9 @@ will be of type
 .I min
 and/or
 .I max
-can be an empty argument,
+can be an empty argument or the
+.B default
+keyword,
 in which case,
 the default argument is used.
 .
@@ -203,10 +205,14 @@ are interpreted as base 8
 if libc supports that base in
 .BR strtol (3).
 .
+.SS Default arguments
+Due to the implementation of default arguments with a macro,
+some non-trivial expressions must be parenthesized to avoid syntax errors.
+.
 .
 .SH Examples
 .EX
-if (a2i(pid_t, &pid, s, NULL, 10, 1,) == \-1)
+if (a2i(int, &n, s, NULL, 10, (-42), default) == \-1)
 	goto err;
 .EE
 .

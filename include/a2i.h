@@ -23,9 +23,32 @@
 )
 
 
-#define A2I_DEFARG__(x, ...)    (x)
-#define A2I_DEFARG_(def, ...)   A2I_DEFARG__(__VA_ARGS__ __VA_OPT__(,) def)
-#define A2I_DEFARG(def, arg)    A2I_DEFARG_(def, arg)
+// CAT - catenate
+#define A2I_CAT(a, b)   A2I_CAT_(a, b)
+#define A2I_CAT_(a, b)  a ## b
+
+
+// ARG_1 - first argument
+#define A2I_ARG_1(...)         A2I_ARG_1_(__VA_ARGS__)
+#define A2I_ARG_1_(a, ...)     a
+// ARG_2 - second argument
+#define A2I_ARG_2(...)         A2I_ARG_2_(__VA_ARGS__)
+#define A2I_ARG_2_(a, b, ...)  b
+
+
+// IS_PAREN - argument is parenthesized?
+#define A2I_IS_PAREN(x)           A2I_ARG_2(A2I_IS_PAREN_PROBE_ x, 0)
+#define A2I_IS_PAREN_PROBE_(...)  ,1
+
+
+// DEFARG - default argument
+#define A2I_DEFARG(def, arg)      A2I_DEFARG_(def, arg)
+#define A2I_DEFARG_(def, arg)     A2I_CAT(A2I_ARG_, A2I_DEFARG_SELECT_(arg))(def, arg)
+#define A2I_DEFARG_SELECT_(x)     A2I_CAT(A2I_DEFARG_SELECT__, A2I_IS_PAREN(x))(x)
+#define A2I_DEFARG_SELECT__1(x)   2
+#define A2I_DEFARG_SELECT__0(x)   A2I_ARG_2(A2I_DEFARG_PROBE_ ## x, 2)
+#define A2I_DEFARG_PROBE_default  ,1
+#define A2I_DEFARG_PROBE_         ,1
 
 
 #if (__GNUC__ >= 16)
