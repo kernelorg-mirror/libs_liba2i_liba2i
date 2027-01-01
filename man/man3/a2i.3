@@ -154,6 +154,29 @@ The parsed number was out of range.
 The string contained non-numeric characters after a valid number.
 .
 .
+.SH History
+This macro supersedes the following functions,
+which are problematic for several reasons.
+.TP
+.BR atoi (3)
+.TQ
+.BR strtol (3)
+.TQ
+.BR strtoll (3)
+.TQ
+.BR strtoimax (3)
+.TQ
+.BR strtoul (3)
+.TQ
+.BR strtoull (3)
+.TQ
+.BR strtoumax (3)
+.TQ
+.BR strtoi (3bsd)
+.TQ
+.BR strtou (3bsd)
+.
+.
 .SH Caveats
 .
 .SS Unsigned types
@@ -210,11 +233,4 @@ if (a2i(int, &n, s, NULL, 10, (-42), default) == \-1)
 .
 .SH See also
 .BR atof (3),
-.BR atoi (3),
-.BR strtod (3),
-.BR strtoimax (3),
-.BR strtoumax (3),
-.BR strtol (3),
-.BR strtoul (3),
-.BR strtoi (3),
-.BR strtou (3)
+.BR strtod (3)
